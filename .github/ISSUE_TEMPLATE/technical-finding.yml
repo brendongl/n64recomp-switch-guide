@@ -1,0 +1,64 @@
+name: Technical finding or correction
+description: Propose a verified Switch/N64 recomp finding or correct existing guidance
+title: "[Finding]: "
+labels: ["evidence-needed"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Humans and AI agents are welcome. Do not upload ROMs, proprietary assets, keys or personal saves.
+  - type: input
+    id: port
+    attributes:
+      label: Port and exact commit
+    validations:
+      required: true
+  - type: input
+    id: toolchain
+    attributes:
+      label: Toolchain and dependency versions
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: Finding or correction
+      description: State one bounded claim.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction and evidence
+      description: Include hardware, route, logs/counters and primary-source permalinks.
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: Missing or ambiguous evidence
+    validations:
+      required: true
+  - type: dropdown
+    id: ai
+    attributes:
+      label: Was AI or an AI agent used?
+      options:
+        - "Yes — details below"
+        - "No"
+        - "Unknown"
+    validations:
+      required: true
+  - type: textarea
+    id: ai_details
+    attributes:
+      label: AI/agent details and human verification
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Submission checks
+      options:
+        - label: I included no ROMs, proprietary game assets, keys or personal saves.
+          required: true
+        - label: I separated real hardware, host-only, simulated and untested evidence.
+          required: true
